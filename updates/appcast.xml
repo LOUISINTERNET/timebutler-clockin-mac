@@ -6,6 +6,15 @@
     <description>Update feed for Clock In, the macOS menu bar app for the Timebutler time clock. Written by .github/workflows/release.yml.</description>
     <language>de</language>
     <item>
+      <title>Version 1.2.0</title>
+      <link>https://github.com/LOUISINTERNET/timebutler-clockin-mac/releases/tag/v1.2.0</link>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <pubDate>Fri, 04 Dec 2026 17:28:43 GMT</pubDate>
+      <enclosure url="https://github.com/LOUISINTERNET/timebutler-clockin-mac/releases/download/v1.2.0/ClockIn-1.2.0.dmg" sparkle:edSignature="Xs0IX0nrfPoXQEApcC+FxeGBPNPssIUBTqYaLgppFU8VIak2lrafLFkDh5Vu9SQUmS51ASHyANGvFh/oExHCDQ==" length="1700631" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 1.1.0</title>
       <link>https://github.com/LOUISINTERNET/timebutler-clockin-mac/releases/tag/v1.1.0</link>
       <sparkle:version>5</sparkle:version>
