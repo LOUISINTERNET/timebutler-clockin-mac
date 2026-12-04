@@ -11,12 +11,14 @@ struct WorkSummaryLiveTests {
         #expect(summary.remaining(including: idle, fetchedAt: fetchedAt, now: fetchedAt) == 288)
         #expect(summary.percentDone(including: idle, fetchedAt: fetchedAt, now: fetchedAt) == 40)
         #expect(summary.worked(including: nil, fetchedAt: fetchedAt, now: fetchedAt) == 192)
+        #expect(summary.workedSeconds(including: idle, fetchedAt: fetchedAt, now: fetchedAt) == 11520)
     }
 
     @Test func runningSessionIsAddedToWorkedAndSubtractedFromRemaining() throws {
         let running = try Fixture.decode(TimeClockStatus.self, from: "status-running")
         let now = fetchedAt.addingTimeInterval(120)
         // 14400 s + 120 s = 242 minutes on top of the saved 192.
+        #expect(summary.workedSeconds(including: running, fetchedAt: fetchedAt, now: now) == 26040)
         #expect(summary.worked(including: running, fetchedAt: fetchedAt, now: now) == 434)
         #expect(summary.remaining(including: running, fetchedAt: fetchedAt, now: now) == 46)
         #expect(summary.percentDone(including: running, fetchedAt: fetchedAt, now: now) == 90)

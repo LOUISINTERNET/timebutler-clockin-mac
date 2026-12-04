@@ -3,8 +3,14 @@ import Foundation
 /// Timebutler's work summary counts saved entries only. While a session is active the
 /// running session has to be added so "Ist" and "Rest" reflect the current moment.
 extension WorkSummary {
+    /// Today's net work in seconds: the saved minutes (including approved requests) plus the
+    /// running session. The saved part has minute resolution, the session part second resolution.
+    func workedSeconds(including status: TimeClockStatus?, fetchedAt: Date, now: Date) -> Int {
+        workedMinutes * 60 + liveWorkSeconds(status: status, fetchedAt: fetchedAt, now: now)
+    }
+
     func worked(including status: TimeClockStatus?, fetchedAt: Date, now: Date) -> Int {
-        workedMinutes + liveWorkMinutes(status: status, fetchedAt: fetchedAt, now: now)
+        workedSeconds(including: status, fetchedAt: fetchedAt, now: now) / 60
     }
 
     /// Computed from commitment and worked time, not from the server's `remainingMinutes`:
@@ -23,10 +29,10 @@ extension WorkSummary {
         return min(max(percent, 0), 100)
     }
 
-    private func liveWorkMinutes(status: TimeClockStatus?, fetchedAt: Date, now: Date) -> Int {
+    private func liveWorkSeconds(status: TimeClockStatus?, fetchedAt: Date, now: Date) -> Int {
         guard let status, status.status.isActive else {
             return 0
         }
-        return LiveClock.workSeconds(status: status, fetchedAt: fetchedAt, now: now) / 60
+        return LiveClock.workSeconds(status: status, fetchedAt: fetchedAt, now: now)
     }
 }

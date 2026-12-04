@@ -34,7 +34,7 @@ final class StatusBarController {
 
     /// FR-M2: the title changes at every full minute; AppKit is only touched on a change.
     func update() {
-        let next = StatusBarPresentation.make(session: store.session, status: store.status, fetchedAt: store.fetchedAt, now: Date())
+        let next = StatusBarPresentation.make(session: store.session, status: store.status, summary: store.summary, fetchedAt: store.fetchedAt, now: Date())
         guard next != presentation else {
             return
         }

@@ -18,7 +18,7 @@ A native macOS menu bar app for the [Timebutler](https://app.timebutler.com) tim
 
 ## Background
 
-Timebutler's time clock lives in the browser. Clock In puts it on the desktop as a small always-visible widget with a live counter, plus a menu bar item that shows the net working time of the current session. It talks to the Timebutler REST API v2 and stores credentials in the macOS keychain only.
+Timebutler's time clock lives in the browser. Clock In puts it on the desktop as a small always-visible widget with a live counter, plus a menu bar item that shows today's net working time, including the running session and approved time requests. It talks to the Timebutler REST API v2 and stores credentials in the macOS keychain only.
 
 Clock In replaces an earlier internal solution built on an Übersicht widget and a shell script. Feature parity with that widget was the scope of version 1.
 

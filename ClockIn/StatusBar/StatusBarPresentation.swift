@@ -7,17 +7,17 @@ struct StatusBarPresentation: Equatable, Sendable {
     let symbolName: String
     let title: String
 
-    static func make(session: SessionState, status: TimeClockStatus?, fetchedAt: Date?, now: Date) -> StatusBarPresentation {
+    static func make(session: SessionState, status: TimeClockStatus?, summary: WorkSummary?, fetchedAt: Date?, now: Date) -> StatusBarPresentation {
         guard session.isActive else {
             return StatusBarPresentation(symbolName: signedOutSymbol, title: "")
         }
         guard let status, let fetchedAt else {
             return StatusBarPresentation(symbolName: symbol(for: .idle), title: "")
         }
-        guard status.status.isActive else {
+        guard status.status.isActive, let summary else {
             return StatusBarPresentation(symbolName: symbol(for: status.status), title: "")
         }
-        let seconds = LiveClock.workSeconds(status: status, fetchedAt: fetchedAt, now: now)
+        let seconds = summary.workedSeconds(including: status, fetchedAt: fetchedAt, now: now)
         return StatusBarPresentation(symbolName: symbol(for: status.status), title: DurationFormatting.hoursMinutes(seconds: seconds))
     }
 

@@ -5,9 +5,15 @@ struct WidgetTimeTextTests {
     private let fetchedAt = Date(timeIntervalSince1970: 1_000_000)
     private let summary = WorkSummary(commitmentMinutes: 480, workedMinutes: 192, remainingMinutes: 288, percentDone: 40, breakMinutes: 30)
 
-    @Test func runningShowsLiveWorkTime() throws {
+    @Test func runningShowsTodaysWorkTimeIncludingTheSession() throws {
         let running = try Fixture.decode(TimeClockStatus.self, from: "status-running")
-        #expect(WidgetTimeText.main(status: running, summary: summary, fetchedAt: fetchedAt, now: fetchedAt.addingTimeInterval(65)) == "4:01:05")
+        // 192 saved minutes (11520 s, e.g. an approved request) + 14400 s session + 65 s.
+        #expect(WidgetTimeText.main(status: running, summary: summary, fetchedAt: fetchedAt, now: fetchedAt.addingTimeInterval(65)) == "7:13:05")
+    }
+
+    @Test func runningWithoutSummaryShowsADash() throws {
+        let running = try Fixture.decode(TimeClockStatus.self, from: "status-running")
+        #expect(WidgetTimeText.main(status: running, summary: nil, fetchedAt: fetchedAt, now: fetchedAt.addingTimeInterval(65)) == "–")
     }
 
     @Test func pausedShowsTheRunningBreak() throws {
@@ -15,9 +21,9 @@ struct WidgetTimeTextTests {
         #expect(WidgetTimeText.main(status: paused, summary: summary, fetchedAt: fetchedAt, now: fetchedAt.addingTimeInterval(30)) == "0:10:30")
     }
 
-    @Test func waitingShowsWorkTimeWithoutTicking() throws {
+    @Test func waitingShowsTodaysWorkTimeWithoutTicking() throws {
         let waiting = try Fixture.decode(TimeClockStatus.self, from: "status-waiting")
-        #expect(WidgetTimeText.main(status: waiting, summary: summary, fetchedAt: fetchedAt, now: fetchedAt.addingTimeInterval(500)) == "0:00:00")
+        #expect(WidgetTimeText.main(status: waiting, summary: summary, fetchedAt: fetchedAt, now: fetchedAt.addingTimeInterval(500)) == "3:12:00")
     }
 
     @Test func compactLineNamesTheStartOfWorkOrBreak() throws {
